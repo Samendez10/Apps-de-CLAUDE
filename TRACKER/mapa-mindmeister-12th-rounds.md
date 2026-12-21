@@ -1,0 +1,138 @@
+# Mapa mental: 12th Rounds 2027 (exportado)
+
+Mapa en MindMeister: https://www.mindmeister.com/app/map/4134359006
+Revisión exportada: 4
+
+## 12th Rounds 2027: plan, método y decisiones (v5)
+- Preguntas abiertas
+  - Costo mensual total de suscripciones de IA
+  - Tope de pérdida de la importación
+  - Aceptar banco de reserva de 13 ideas
+  - Confirmar pesos de la ponderación
+  - Horas semanales disponibles para los rounds
+- Riesgos y fuentes para el libro
+  - Fuentes verificables: exportes de plataformas y contador
+  - Marca en INPI
+  - Licencias de herramientas de IA
+  - Régimen fiscal y compatibilidad con la dependencia
+  - Contrato laboral: exclusividad y propiedad intelectual
+- Métodos de referencia y límites
+  - Evitar: promesas de 10x y de R$ 30 mil en 30 días
+  - Socio lançador (opcional)
+  - Iteración continua después del lanzamiento
+  - Webinar automatizado para ticket alto
+  - Lançamento semente e interno: validar con público chico
+  - Perpétuo: ventas continuas con funnel permanente
+  - Fórmula de lançamento (6 em 7)
+- Infoproducto y comunidad Skool
+  - Privacidad de menores y familiares
+  - Aclaración legal en la página de venta
+  - Mensaje: Time is money, y el tiempo bien usado también es libertad
+  - Membresía mensual recurrente
+  - Capacitación de gestión del tiempo
+- Importación (marzo, excepción)
+  - Tope de pérdida y reserva (pendiente)
+  - Deadline día 15: oferta lista y preventa; la mercadería llega después
+  - Investigación de proveedores en enero y febrero
+  - Capital aproximado USD 7000 (bono de fin de febrero)
+- Rounds 1 a 3 (presupuesto bajo)
+  - Round 3 (marzo, acotado): video con voz para marcas
+  - Round 2 (febrero): mini-apps educativas
+  - Round 1 (enero): automatización con n8n para pymes
+- Ponderación final (propuesta, pendiente de confirmar)
+  - Nota: este ranking de 25 no es la ponderación final de los rounds
+  - Aprendizaje documentado: 20%
+  - Horas y repetibilidad: 20%
+  - Validación: 20%
+  - Ingreso neto y sostenibilidad: 40%
+- Métricas de crecimiento y sostenibilidad
+  - Autosostenibilidad: funciona sin intervención diaria
+  - Horas semanales
+  - Margen neto
+  - Tasa de crecimiento en 3 meses
+  - Ingreso neto mensual
+- Seguimiento y mejora continua (loop)
+  - Mantenimiento mínimo para rentabilidad baja
+  - Límite de negocios activos: los de menor puntaje pasan a mantenimiento
+  - Horas semanales asignadas por negocio
+  - Techo de rentabilidad por negocio
+  - Ciclo: medir, diagnosticar, ajustar, volver a medir
+- Estados al cierre del mes (G3)
+  - Cierre por pérdida: sin demanda o pérdida sobre el tope
+  - En evaluación: señales sin definir, revisión mensual
+  - Mínimo sostenible: rentabilidad positiva mínima, se mantiene
+  - Crecimiento lento: autosostenible, crece despacio
+  - Éxito de crecimiento medio: autosostenible
+  - Éxito de crecimiento rápido: autosostenible y creciendo
+- Reglas de compuerta (sin descarte)
+  - Nunca reemplazar la idea a mitad de año
+  - G2 falla: reducir alcance o costos, mismo slot
+  - Si vuelve a fallar: lanzar lo mínimo y documentar
+  - G1 falla: pivote de hipótesis, máximo uno, días 3 a 5
+- Ciclo mensual de cada round
+  - G3 día 30: clasificación y destino (ver Estados)
+  - Quincena B (días 16 a 30): testeo de al menos 15 días
+    - B4 Registro de evidencias (continuo)
+    - B3 Revisión de mitad de quincena (día 22), un ajuste
+    - B2 Operación y postventa
+    - B1 Ventas y prospección diaria
+  - Quincena A (días 1 a 15): construir y lanzar
+    - Deadline: negocio construido y lanzado al día 15
+    - A6 Lanzamiento (días 14 y 15)
+    - A5 Contenido y 30 prospectos (días 9 a 13)
+    - A4 Canal y cobro (días 8 a 11)
+    - A3 Producto o servicio mínimo (días 4 a 9)
+    - A2 Oferta y mínimos legales (días 3 y 4)
+    - A1 Marco y validación express (días 1 y 2)
+- Fase 0: portafolio (antes del 1 de enero)
+  - Importación fija en marzo
+  - Banco de reserva de 13 (solo antes de cada mes)
+    - Reserva: #8, #9, #11, #12, #13, #16, #17, #18, #19, #23, #24, #25 (detalle en el listado de 25)
+  - Selección de 12 con mes asignado
+    - Pendiente: tope por grupo (4 o 5). Con clipping en diciembre, servicios = 5
+    - Diciembre · #6 Clipping y edición de videos (tope pendiente)
+    - Noviembre · #14 Print on demand
+    - Octubre · #22 SEO local
+    - Septiembre · #5 Curso de alto ticket
+    - Agosto · #1 Consultoría o coaching
+    - Julio · #3 Comunidad de pago (Skool)
+    - Junio · #20 Plantillas en Notion o Canva
+    - Mayo · #21 Bots de WhatsApp para comercios
+    - Abril · #15 Sitio SEO con afiliados
+    - Marzo · #10 Marca propia importada (fijada por importación)
+    - Febrero · #4 Mini-apps educativas
+    - Enero · #2 Automatización IA para pymes
+  - Puntuación con criterios y pesos
+  - 25 ideas con ficha por idea
+    - Puntaje propuesto por idea (9 criterios, no validado)
+      - Pendiente: confirmar pesos y notas con datos reales de la Fase 0
+    - 25 · Curso de importación multipaís con método mixto (redefinida) · 68 · reserva condicionada a ingresos previos
+    - 24 · Tienda de nicho con marca propia · 55 · reserva
+    - 23 · Traducción o doblaje con IA · 64 · reserva
+    - 22 · SEO local (Google Business Profile) · 68 · seleccionada · octubre
+    - 21 · Bots de WhatsApp para comercios · 74 · seleccionada · mayo
+    - 20 · Plantillas en Notion o Canva · 65 · seleccionada · junio
+    - 19 · Freelance de sitios para pymes · 62 · reserva
+    - 18 · UGC o contenido para marcas · 68 · reserva
+    - 17 · Afiliación en YouTube o TikTok · 58 · reserva
+    - 16 · Sitio de contenido con publicidad · 53 · reserva
+    - 15 · Sitio SEO con afiliados · 66 · seleccionada · abril
+    - 14 · Print on demand · 62 · seleccionada · noviembre
+    - 13 · Dropshipping · 51 · reserva
+    - 12 · Tienda Shopify de nicho · 59 · reserva
+    - 11 · Venta en ML o Amazon con producto propio · 58 · reserva
+    - 10 · Marca propia importada · 55 · seleccionada · marzo (fijada por importación)
+    - 9 · Gestión de redes locales · 62 · reserva
+    - 8 · Agencia de marketing ecommerce · 66 · reserva
+    - 7 · SaaS de nicho · 64 · excluida por plazo de desarrollo
+    - 6 · Clipping y edición de videos (reemplaza a la newsletter) · 63 · seleccionada · diciembre (tope pendiente)
+    - 5 · Curso de alto ticket · 69 · seleccionada · septiembre
+    - 4 · Mini-apps educativas · 82 · seleccionada · febrero
+    - 3 · Comunidad de pago (Skool) · 72 · seleccionada · julio
+    - 2 · Automatización IA para pymes · 81 · seleccionada · enero
+    - 1 · Consultoría o coaching · 70 · seleccionada · agosto
+- Marco de la pelea
+  - Meta: libertad financiera, geográfica y de tiempo, medida
+  - El libro documenta todo el espectro: éxito, intermedios y fracaso
+  - Se puntúa por puntos, no por victorias
+  - 12 rounds = 12 slots mensuales, 1 idea por mes
