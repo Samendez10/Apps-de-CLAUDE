@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12th Rounds Tracker</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --txt:#e2e8f0; --mut:#94a3b8; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; --acc:#38bdf8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--txt); }
+  header { padding:12px 16px; background:#020617; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  nav button { background:none; border:1px solid #334155; color:var(--txt); padding:6px 10px; border-radius:6px; cursor:pointer; margin-left:4px; }
+  nav button.on { background:var(--acc); color:#020617; }
+  main { padding:16px; max-width:1200px; margin:auto; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+  .card { background:var(--card); border-radius:10px; padding:14px; }
+  .kpi b { display:block; font-size:22px; margin-top:4px; }
+  .kpi small { color:var(--mut); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { padding:6px; border-bottom:1px solid #334155; text-align:left; }
+  input, select, textarea { background:#0f172a; color:var(--txt); border:1px solid #334155; border-radius:6px; padding:6px; width:100%; margin:4px 0; }
+  .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px; }
+  .btn { background:var(--acc); color:#020617; border:0; padding:8px 12px; border-radius:6px; cursor:pointer; font-weight:600; margin-top:6px; }
+  .tag { padding:2px 8px; border-radius:99px; font-size:12px; }
+  .ok { background:#14532d; color:#bbf7d0; } .warn { background:#78350f; color:#fde68a; } .bad { background:#7f1d1d; color:#fecaca; }
+  .foda { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .foda div { background:#0f172a; border-radius:8px; padding:10px; min-height:100px; }
+  .hidden { display:none; }
+  canvas { width:100%; max-height:260px; }
+</style>
+</head>
+<body>
+<header>
+  <strong>12th Rounds · Seguimiento 2027</strong>
+  <nav>
+    <button data-v="dash" class="on">Dashboard</button>
+    <button data-v="rounds">Rounds</button>
+    <button data-v="ventas">Ventas y devoluciones</button>
+    <button data-v="gastos">Gastos</button>
+    <button data-v="alertas">Alertas</button>
+    <button data-v="foda">FODA</button>
+  </nav>
+</header>
+<main>
+
+<section id="v-dash">
+  <div class="row"><label>Round:
+    <select id="filtroRound"></select></label></div>
+  <div class="grid" id="kpis"></div>
+  <div class="card" style="margin-top:12px"><canvas id="grafCaja"></canvas></div>
+  <div class="card" style="margin-top:12px"><h3>Garantía de 7 días (reembolsos)</h3><div id="garantia"></div></div>
+</section>
+
+<section id="v-rounds" class="hidden">
+  <div class="card">
+    <h3>Nuevo round / negocio</h3>
+    <div class="row">
+      <input id="rNombre" placeholder="Nombre del negocio">
+      <select id="rGrupo"><option>servicio</option><option>digital</option><option>audiencia</option><option>fisico</option></select>
+      <input id="rMes" type="month" value="2027-01">
+      <input id="rCapital" type="number" placeholder="Capital inicial (USD)">
+      <input id="rHitoLanzamiento" type="date" title="Fecha límite de lanzamiento (día 15)">
+      <input id="rHitoG3" type="date" title="Fecha de cierre G3 (día 30)">
+    </div>
+    <button class="btn" onclick="guardarRound()">Guardar round</button>
+  </div>
+  <div class="card" style="margin-top:12px"><table><thead><tr><th>Negocio</th><th>Mes</th><th>Capital</th><th>Estado</th><th>TIR</th><th>ROE</th><th>EBITDA</th><th>ROAS</th></tr></thead><tbody id="tRounds"></tbody></table></div>
+  <div class="card" style="margin-top:12px"><h3>Hitos</h3><div class="row">
+    <select id="hRound"></select><input id="hTexto" placeholder="Hito (ej. Lanzamiento)"><input id="hFecha" type="date"><select id="hEstado"><option>pendiente</option><option>cumplido</option></select>
+  </div><button class="btn" onclick="guardarHito()">Agregar hito</button><div id="listaHitos"></div></div>
+</section>
+
+<section id="v-ventas" class="hidden">
+  <div class="card"><h3>Registrar venta o devolución</h3><div class="row">
+    <select id="vRound"></select><input id="vFecha" type="date"><select id="vTipo"><option>venta</option><option>devolucion</option></select>
+    <input id="vMonto" type="number" placeholder="Monto USD"><input id="vGasto" type="number" placeholder="Gasto publicitario USD (opcional)"><input id="vDetalle" placeholder="Detalle">
+  </div><button class="btn" onclick="guardarVenta()">Registrar</button></div>
+  <div class="card" style="margin-top:12px"><table><thead><tr><th>Fecha</th><th>Round</th><th>Tipo</th><th>Monto</th><th>Detalle</th><th>Garantía</th></tr></thead><tbody id="tVentas"></tbody></table></div>
+</section>
+
+<section id="v-gastos" class="hidden">
+  <div class="card"><h3>Registrar gasto</h3><div class="row">
+    <select id="gRound"></select><input id="gFecha" type="date"><input id="gMonto" type="number" placeholder="Monto USD"><select id="gTipo"><option>operativo</option><option>publicidad</option><option>capital</option><option>suscripcion</option></select><input id="gDetalle" placeholder="Detalle">
+  </div><button class="btn" onclick="guardarGasto()">Registrar gasto</button></div>
+  <div class="card" style="margin-top:12px"><table><thead><tr><th>Fecha</th><th>Round</th><th>Tipo</th><th>Monto</th><th>Detalle</th></tr></thead><tbody id="tGastos"></tbody></table></div>
+</section>
+
+<section id="v-alertas" class="hidden">
+  <div class="card"><h3>Alertas y notificaciones</h3><div id="listaAlertas"></div></div>
+</section>
+
+<section id="v-foda" class="hidden">
+  <div class="card"><h3>Matriz FODA</h3>
+    <div class="row"><select id="fRound"></select></div>
+    <div class="foda">
+      <div><b>Fortalezas</b><textarea id="fF" rows="4"></textarea></div>
+      <div><b>Oportunidades</b><textarea id="fO" rows="4"></textarea></div>
+      <div><b>Debilidades</b><textarea id="fD" rows="4"></textarea></div>
+      <div><b>Amenazas</b><textarea id="fA" rows="4"></textarea></div>
+    </div>
+    <button class="btn" onclick="guardarFoda()">Guardar FODA</button>
+  </div>
+</section>
+
+</main>
+<script>
+// ===== Datos locales (localStorage). Preparado para sincronizar con Supabase. =====
+const KEY = "rounds-v1";
+let db = JSON.parse(localStorage.getItem(KEY) || '{"rounds":[],"movs":[],"hitos":[],"foda":{}}');
+function guardar(){ localStorage.setItem(KEY, JSON.stringify(db)); render(); }
+const id = () => Math.random().toString(36).slice(2,10);
+const hoy = () => new Date().toISOString().slice(0,10);
+const diasEntre = (a,b) => Math.round((new Date(b)-new Date(a))/86400000);
+
+// ===== Métricas =====
+// Capital utilizado = capital inicial + gastos de capital y operativos acumulados.
+// Ingreso neto = ventas − devoluciones (dentro de la garantía de 7 días).
+// EBITDA = ingreso neto − gastos operativos y de publicidad (sin intereses, impuestos, amortizaciones).
+// ROE = utilidad neta acumulada / capital aportado.
+// ROAS = ingresos brutos atribuidos / gasto publicitario.
+// TIR = tasa mensual que iguala a cero los flujos (bisección); se muestra anualizada.
+function metricas(roundId){
+  const r = db.rounds.find(x=>x.id===roundId); if(!r) return null;
+  const movs = db.movs.filter(m=>m.roundId===roundId);
+  const ventas = movs.filter(m=>m.tipo==="venta").reduce((s,m)=>s+m.monto,0);
+  const devol = movs.filter(m=>m.tipo==="devolucion").reduce((s,m)=>s+m.monto,0);
+  const gastosOp = movs.filter(m=>m.tipo==="gasto" && m.categoria!=="capital").reduce((s,m)=>s+m.monto,0);
+  const gastosCap = movs.filter(m=>m.tipo==="gasto" && m.categoria==="capital").reduce((s,m)=>s+m.monto,0);
+  const pub = movs.filter(m=>m.categoria==="publicidad").reduce((s,m)=>s+m.monto,0);
+  const ingresoNeto = ventas - devol;
+  const ebitda = ingresoNeto - gastosOp;
+  const capital = r.capital + gastosCap;
+  const roe = r.capital ? ebitda / r.capital : 0;
+  const roas = pub ? ventas / pub : 0;
+  // flujos mensuales: -capital al inicio, luego ebitda por mes según fecha
+  const flujos = {};
+  flujos[0] = -r.capital;
+  movs.forEach(m=>{ const k = Math.max(0, Math.floor(diasEntre(r.inicio||hoy(), m.fecha)/30)); flujos[k] = (flujos[k]||0) + (m.tipo==="venta"? m.monto : m.tipo==="devolucion"? -m.monto : -m.monto*(m.categoria==="capital"?0:1)); });
+  const tir = tirMensual(flujos);
+  const enGarantia = movs.filter(m=>m.tipo==="venta" && diasEntre(m.fecha, hoy()) <= 7).reduce((s,m)=>s+m.monto,0);
+  return { ventas, devol, ingresoNeto, gastosOp, gastosCap, capital, ebitda, roe, roas, tir, enGarantia, pub };
+}
+function tirMensual(flujos){
+  const ks = Object.keys(flujos).map(Number); const n = Math.max(...ks);
+  const v = Array.from({length:n+1}, (_,i)=>flujos[i]||0);
+  const vpn = r => v.reduce((s,c,i)=> s + c/Math.pow(1+r,i), 0);
+  let lo=-0.99, hi=10; if(vpn(lo)*vpn(hi)>0) return null;
+  for(let i=0;i<100;i++){ const mid=(lo+hi)/2; if(vpn(lo)*vpn(mid)<=0) hi=mid; else lo=mid; }
+  return Math.pow(1+(lo+hi)/2,12)-1; // anual
+}
+
+// ===== Alertas =====
+function alertas(){
+  const out = [];
+  const t = hoy();
+  db.rounds.forEach(r=>{
+    const m = metricas(r.id);
+    if(r.hitoLanzamiento && !r.lanzado && t > r.hitoLanzamiento) out.push({nivel:"bad", txt:`${r.nombre}: lanzamiento vencido (${r.hitoLanzamiento})`});
+    if(r.hitoLanzamiento && !r.lanzado && t <= r.hitoLanzamiento && diasEntre(t, r.hitoLanzamiento) <= 3) out.push({nivel:"warn", txt:`${r.nombre}: lanzamiento en ${diasEntre(t,r.hitoLanzamiento)} día(s)`});
+    if(r.hitoG3 && t > r.hitoG3 && !r.cerrado) out.push({nivel:"bad", txt:`${r.nombre}: G3 vencido, falta clasificar`});
+    if(m && m.ebitda < 0) out.push({nivel:"warn", txt:`${r.nombre}: EBITDA negativo (${fmt(m.ebitda)})`});
+    if(m && m.devol > 0.2*Math.max(m.ventas,1)) out.push({nivel:"bad", txt:`${r.nombre}: devoluciones superan 20% de las ventas`});
+    if(m && m.pub>0 && m.roas<2) out.push({nivel:"warn", txt:`${r.nombre}: ROAS bajo (${m.roas.toFixed(2)})`});
+  });
+  db.hitos.filter(h=>h.estado!=="cumplido" && h.fecha < t).forEach(h=>out.push({nivel:"bad", txt:`Hito vencido: ${h.texto}`}));
+  db.hitos.filter(h=>h.estado==="cumplido").forEach(()=>{});
+  return out;
+}
+
+// ===== Render =====
+const fmt = n => (n<0?"-":"") + "USD " + Math.abs(n||0).toLocaleString("es-AR",{maximumFractionDigits:0});
+const pct = n => n==null? "—" : (n*100).toFixed(1)+"%";
+function selects(){
+  ["filtroRound","hRound","vRound","gRound","fRound"].forEach(sid=>{
+    const s = document.getElementById(sid); const prev = s.value;
+    s.innerHTML = (sid==="filtroRound"? '<option value="">Todos</option>' : "") + db.rounds.map(r=>`<option value="${r.id}">${r.nombre}</option>`).join("");
+    if(prev) s.value = prev;
+  });
+}
+function render(){
+  selects();
+  const f = document.getElementById("filtroRound").value;
+  const ids = f ? [f] : db.rounds.map(r=>r.id);
+  const agg = ids.map(metricas).filter(Boolean);
+  const sum = k => agg.reduce((s,m)=>s+m[k],0);
+  document.getElementById("kpis").innerHTML = [
+    ["Capital usado", fmt(sum("capital"))], ["Ventas", fmt(sum("ventas"))], ["Devoluciones", fmt(sum("devol"))],
+    ["Ingreso neto", fmt(sum("ingresoNeto"))], ["EBITDA", fmt(sum("ebitda"))], ["ROE promedio", agg.length? pct(agg.reduce((s,m)=>s+m.roe,0)/agg.length):"—"],
+    ["ROAS", sum("pub")? (sum("ventas")/sum("pub")).toFixed(2):"—"], ["TIR anual (promedio)", (()=>{const t=agg.map(m=>m.tir).filter(x=>x!=null); return t.length? pct(t.reduce((a,b)=>a+b,0)/t.length):"—"})()]
+  ].map(([k,v])=>`<div class="card kpi"><small>${k}</small><b>${v}</b></div>`).join("");
+  // tabla rounds
+  document.getElementById("tRounds").innerHTML = db.rounds.map(r=>{ const m=metricas(r.id); return `<tr><td>${r.nombre}</td><td>${r.mes}</td><td>${fmt(m.capital)}</td><td>${r.estado||"—"}</td><td>${pct(m.tir)}</td><td>${pct(m.roe)}</td><td>${fmt(m.ebitda)}</td><td>${m.pub? m.roas.toFixed(2):"—"}</td></tr>`}).join("");
+  document.getElementById("listaHitos").innerHTML = db.hitos.map(h=>`<div>${h.estado==="cumplido"?'<span class="tag ok">cumplido</span>':'<span class="tag warn">'+h.estado+'</span>'} ${h.texto} (${h.fecha}) <button onclick="cambiarHito('${h.id}')">↔</button></div>`).join("");
+  document.getElementById("tVentas").innerHTML = db.movs.filter(m=>m.tipo!=="gasto").slice().reverse().map(m=>{ const en = m.tipo==="venta" && diasEntre(m.fecha,hoy())<=7; return `<tr><td>${m.fecha}</td><td>${nombreRound(m.roundId)}</td><td>${m.tipo}</td><td>${fmt(m.monto)}</td><td>${m.detalle||""}</td><td>${en?'<span class="tag warn">en garantía</span>':'<span class="tag ok">cerrada</span>'}</td></tr>`}).join("");
+  document.getElementById("tGastos").innerHTML = db.movs.filter(m=>m.tipo==="gasto").slice().reverse().map(m=>`<tr><td>${m.fecha}</td><td>${nombreRound(m.roundId)}</td><td>${m.categoria}</td><td>${fmt(m.monto)}</td><td>${m.detalle||""}</td></tr>`).join("");
+  const al = alertas();
+  document.getElementById("listaAlertas").innerHTML = al.length? al.map(a=>`<div><span class="tag ${a.nivel}">${a.nivel}</span> ${a.txt}</div>`).join("") : "<div>Sin alertas.</div>";
+  const garantia = db.movs.filter(m=>m.tipo==="venta" && diasEntre(m.fecha,hoy())<=7);
+  document.getElementById("garantia").innerHTML = garantia.length? `${garantia.length} venta(s) dentro de la garantía de 7 días, por ${fmt(garantia.reduce((s,m)=>s+m.monto,0))}. Los reembolsos se registran como devolución y restan del ingreso neto.` : "Ninguna venta dentro de la garantía.";
+  const fo = db.foda[document.getElementById("fRound").value] || {};
+  ["fF","fO","fD","fA"].forEach((k,i)=>document.getElementById(k).value = fo[["f","o","d","a"][i]]||"");
+  drawCaja();
+}
+function nombreRound(rid){ const r=db.rounds.find(x=>x.id===rid); return r? r.nombre : "—"; }
+function drawCaja(){
+  const c = document.getElementById("grafCaja"); const ctx = c.getContext("2d");
+  c.width = c.clientWidth; c.height = 240; ctx.clearRect(0,0,c.width,c.height);
+  const movs = db.movs.slice().sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  let acc = 0; const pts = movs.map(m=>{ acc += m.tipo==="venta"? m.monto : m.tipo==="devolucion"? -m.monto : -m.monto; return acc; });
+  if(!pts.length){ ctx.fillStyle="#94a3b8"; ctx.fillText("Sin movimientos todavía", 10, 20); return; }
+  const max = Math.max(...pts,1), min = Math.min(...pts,0);
+  ctx.strokeStyle="#38bdf8"; ctx.beginPath();
+  pts.forEach((v,i)=>{ const x = i*(c.width/Math.max(pts.length-1,1)); const y = c.height - ((v-min)/(max-min||1))*(c.height-20) - 10; i? ctx.lineTo(x,y): ctx.moveTo(x,y); });
+  ctx.stroke(); ctx.fillStyle="#94a3b8"; ctx.fillText("Caja acumulada (ventas − devoluciones − gastos)", 10, 14);
+}
+
+// ===== Acciones =====
+function guardarRound(){
+  const nombre = rNombre.value.trim(); if(!nombre) return alert("Falta el nombre");
+  db.rounds.push({ id:id(), nombre, grupo:rGrupo.value, mes:rMes.value, capital:+rCapital.value||0, inicio:rMes.value+"-01", hitoLanzamiento:rHitoLanzamiento.value, hitoG3:rHitoG3.value, estado:"en curso" });
+  guardar();
+}
+function guardarHito(){ if(!hTexto.value) return; db.hitos.push({id:id(), roundId:hRound.value, texto:hTexto.value, fecha:hFecha.value||hoy(), estado:hEstado.value}); hTexto.value=""; guardar(); }
+function cambiarHito(hid){ const h=db.hitos.find(x=>x.id===hid); h.estado = h.estado==="cumplido"? "pendiente":"cumplido"; guardar(); }
+function guardarVenta(){
+  if(!vRound.value) return alert("Creá un round primero");
+  db.movs.push({ id:id(), roundId:vRound.value, fecha:vFecha.value||hoy(), tipo:vTipo.value, monto:+vMonto.value||0, categoria:"venta", detalle:vDetalle.value });
+  if(+vGasto.value) db.movs.push({ id:id(), roundId:vRound.value, fecha:vFecha.value||hoy(), tipo:"gasto", categoria:"publicidad", monto:+vGasto.value, detalle:"Publicidad asociada" });
+  guardar();
+}
+function guardarGasto(){
+  if(!gRound.value) return alert("Creá un round primero");
+  db.movs.push({ id:id(), roundId:gRound.value, fecha:gFecha.value||hoy(), tipo:"gasto", categoria:gTipo.value, monto:+gMonto.value||0, detalle:gDetalle.value });
+  guardar();
+}
+function guardarFoda(){
+  const rid = fRound.value; db.foda[rid] = { f:fF.value, o:fO.value, d:fD.value, a:fA.value }; guardar();
+}
+
+// ===== Navegación =====
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on")); b.classList.add("on");
+  ["dash","rounds","ventas","gastos","alertas","foda"].forEach(v=>document.getElementById("v-"+v).classList.toggle("hidden", v!==b.dataset.v));
+});
+filtroRound.onchange = render; fRound.onchange = render;
+// Refresca alertas y garantías cada minuto
+setInterval(render, 60000);
+render();
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
